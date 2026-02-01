@@ -1,0 +1,46 @@
+{
+  "name": "multicloud-platform",
+  "version": "1.0.0",
+  "description": "MultiCloud Vendor Lock-in Avoidance Platform",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\" \"npm run dev:adapter\"",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm start",
+    "dev:adapter": "cd cloud-adapter && npm run dev",
+    "build": "npm run build:backend && npm run build:frontend && npm run build:adapter",
+    "build:backend": "cd backend && npm run build",
+    "build:frontend": "cd frontend && npm run build",
+    "build:adapter": "cd cloud-adapter && npm run build",
+    "test": "npm run test:backend && npm run test:frontend && npm run test:adapter",
+    "test:backend": "cd backend && npm test",
+    "test:frontend": "cd frontend && npm test",
+    "test:adapter": "cd cloud-adapter && npm test",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "setup": "npm install && cd frontend && npm install && cd ../backend && npm install && cd ../cloud-adapter && npm install"
+  },
+  "keywords": [
+    "multicloud",
+    "vendor-lockin",
+    "cloud-computing",
+    "aws",
+    "azure",
+    "gcp",
+    "kubernetes",
+    "docker",
+    "terraform"
+  ],
+  "author": "MultiCloud Platform Team",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "workspaces": [
+    "frontend",
+    "backend",
+    "cloud-adapter"
+  ]
+}
